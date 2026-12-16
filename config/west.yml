@@ -6,8 +6,8 @@ manifest:
       url-base: https://github.com/M165437
   projects:
     # ZMK main (Zephyr 4.1), pinned to a known commit so builds don't break
-    # when main changes. To update: replace the hash here and in
-    # .github/workflows/build.yml with a newer commit from ZMK main.
+    # when main changes. To update: replace the hash here with a newer commit from ZMK main,
+    # and refresh .github/workflows/build-user-config.yml from that commit.
     - name: zmk
       remote: zmkfirmware
       revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
