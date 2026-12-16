@@ -1,0 +1,12 @@
+# Builds firmware for each half of the Corne (nice!nano v2 + nice!view).
+# The left half is the central and also gets ZMK Studio support.
+---
+include:
+  - board: nice_nano//zmk
+    shield: corne_left nice_view_adapter nice_view_gem
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
+  - board: nice_nano//zmk
+    shield: corne_right nice_view_adapter nice_view_gem
+  - board: nice_nano//zmk
+    shield: settings_reset

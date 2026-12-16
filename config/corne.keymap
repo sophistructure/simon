@@ -1,0 +1,45 @@
+/*
+ * Corne keymap (ZMK main / Zephyr 4.1)
+ * Docs: https://zmk.dev/docs/keymaps
+ *
+ * Once you start editing the keymap in ZMK Studio (https://zmk.studio),
+ * changes to this file only apply after "Restore Stock Settings" in Studio.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+#define DEFAULT_L 0
+#define NUMBERS_L 1
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "SIMON";
+            bindings = <
+&to NUMBERS_L  &kp Q  &kp W  &kp F  &kp P  &kp G          &kp J  &kp L  &kp U      &kp Y    &kp SEMI        &kp FSLH
+&kp TAB        &kp A  &kp R  &kp S  &kp T  &kp D          &kp H  &kp N  &kp E      &kp I    &kp O           &kp BSPC
+&kp LSHFT      &kp Z  &kp X  &kp C  &kp V  &kp B          &kp K  &kp M  &kp COMMA  &kp DOT  &kp APOSTROPHE  &kp RET
+                      &kp LCMD  &mo NUMBERS_L  &kp SPACE  &kp RSHFT  &mo NUMBERS_L  &kp LCMD
+            >;
+        };
+
+        numbers_layer {
+            display-name = "ERNIE";
+            bindings = <
+&kp PLUS   &kp STAR  &kp N7  &kp N8  &kp N9  &kp EQUAL    &kp EXCL   &kp AT    &kp UP     &kp AMPS   &kp SEMI        &bt BT_CLR
+&kp MINUS  &kp FSLH  &kp N4  &kp N5  &kp N6  &kp BSPC     &kp PRCNT  &kp LEFT  &kp DOWN   &kp RIGHT  &kp HASH        &kp BSPC
+&kp LPAR   &kp N0    &kp N1  &kp N2  &kp N3  &kp RET      &kp DLLR   &kp HASH  &kp COMMA  &kp DOT    &kp APOSTROPHE  &kp RET
+                     &kp RPAR  &to DEFAULT_L  &kp SPACE   &kp SPACE  &kp RSHFT  &bt BT_NXT
+            >;
+        };
+
+        // Spare layers you can fill in from ZMK Studio
+        extra1 { status = "reserved"; };
+        extra2 { status = "reserved"; };
+        extra3 { status = "reserved"; };
+    };
+};
