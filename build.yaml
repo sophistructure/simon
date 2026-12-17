@@ -10,3 +10,11 @@ include:
     shield: corne_right nice_view_adapter nice_view_gem
   - board: nice_nano//zmk
     shield: settings_reset
+  # TEMPORARY test: ZMK's stock nice!view screen instead of nice!view gem.
+  # If these light the screens and the gem builds don't, the gem is at fault.
+  - board: nice_nano//zmk
+    shield: corne_left nice_view_adapter nice_view
+    artifact-name: TEST_stock_nice_view_corne_left
+  - board: nice_nano//zmk
+    shield: corne_right nice_view_adapter nice_view
+    artifact-name: TEST_stock_nice_view_corne_right
